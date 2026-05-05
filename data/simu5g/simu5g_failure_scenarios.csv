@@ -1,0 +1,6 @@
+timestamp,cell_id,scenario,prb,sinr,latency,throughput,throughput_trend,handover_failures,neighbor_prb,multi_cell,data_origin,neighbor_imbalance
+0,Simu5G_Cell_A,normal_simu5g_standalone,52.0,18.0,5.0,1.0,stable,1,49.0,False,real_simu5g_export,False
+1,Simu5G_Cell_B,congestion_controlled_variant,94.0,15.0,42.0,1.0,falling,14,47.0,False,simu5g_seeded_controlled_failure,True
+2,Simu5G_Cell_C,rf_interference_controlled_variant,61.0,3.0,30.0,1.0,falling,25,55.0,False,simu5g_seeded_controlled_failure,False
+3,Simu5G_Cell_D,backhaul_bottleneck_controlled_variant,65.0,16.0,72.0,1.0,falling,6,63.0,True,simu5g_seeded_controlled_failure,False
+4,Simu5G_Cell_E,mobility_failure_controlled_variant,78.0,11.0,36.0,1.0,falling,36,43.0,False,simu5g_seeded_controlled_failure,True

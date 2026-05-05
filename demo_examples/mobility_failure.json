@@ -1,0 +1,64 @@
+{
+  "scenario_id": "mobility_failure_001",
+  "scenario_name": "User Mobility Failure During Handover",
+  "description": "Simulates a scenario where a user experiences unexpected disconnection during cell-to-cell handover",
+  "network_type": "4G/5G Mixed",
+  "severity": "critical",
+  "timestamp": "2026-05-03T14:30:00Z",
+  "symptoms": [
+    "User experiencing call drops during movement",
+    "Intermittent connectivity loss",
+    "High latency spikes during handover window",
+    "Packet loss during transition"
+  ],
+  "affected_components": [
+    "Source Cell: eNodeB-A (Band 7)",
+    "Target Cell: gNodeB-B (Band n78)",
+    "MME/AMF (Mobility Management)",
+    "Core Network Path"
+  ],
+  "metrics": {
+    "call_drop_rate": 0.15,
+    "handover_success_rate": 0.82,
+    "rtt_during_handover_ms": 250,
+    "packet_loss_percent": 3.5,
+    "ue_rsrp_source_dbm": -110,
+    "ue_rsrp_target_dbm": -105
+  },
+  "potential_root_causes": [
+    "Handover parameter misconfiguration",
+    "Excessive handover ping-pong",
+    "Source cell not triggering early measurement report",
+    "Target cell lack of capacity during handover",
+    "Inter-frequency measurement delay",
+    "X2/Xn interface congestion during handover"
+  ],
+  "investigation_steps": [
+    "Analyze UE measurement reports timing",
+    "Check handover trigger thresholds and hysteresis",
+    "Verify target cell resource availability",
+    "Examine X2/Xn signaling latency",
+    "Review inter-frequency priority configuration",
+    "Check for radio link failures in source cell"
+  ],
+  "remediation_actions": [
+    {
+      "action": "Adjust handover trigger threshold",
+      "target": "eNodeB-A",
+      "parameters": {"a3_offset": -2, "hysteresis": 3},
+      "expected_impact": "Reduce ping-pong handovers"
+    },
+    {
+      "action": "Optimize measurement report timing",
+      "target": "Network",
+      "parameters": {"measurement_gap": 6, "report_interval": 120},
+      "expected_impact": "Faster target cell detection"
+    },
+    {
+      "action": "Enable target cell resource reservation",
+      "target": "gNodeB-B",
+      "parameters": {"reserved_prbs": 50, "handover_priority": "high"},
+      "expected_impact": "Ensure resources available for handover UEs"
+    }
+  ]
+}
